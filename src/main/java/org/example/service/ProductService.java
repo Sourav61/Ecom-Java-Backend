@@ -17,6 +17,10 @@ public class ProductService {
         return repo.findAll();
     }
 
+    public Product getProductById(int id) {
+        return repo.findById(id).orElse(null);
+    }
+
     public void addProduct(Product prod) {
         repo.save(prod);
     }
