@@ -4,7 +4,9 @@ import org.example.model.Product;
 import org.example.repository.ProductRepo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
 import java.util.List;
 
 @Service
@@ -21,7 +23,10 @@ public class ProductService {
         return repo.findById(id).orElse(null);
     }
 
-    public void addProduct(Product prod) {
-        repo.save(prod);
+    public Product addProduct(Product product, MultipartFile imageFile) throws IOException {
+        product.setImageName(imageFile.getOriginalFilename());
+        product.setImageType(imageFile.getContentType());
+        product.setImageDate(imageFile.getBytes());
+        return repo.save(product);
     }
 }
